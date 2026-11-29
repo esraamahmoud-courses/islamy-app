@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:islamy_app/core/theme/app_fonts.dart';
 
-import '../../core/theme/app_colors.dart';
-
 class SebhaScreen extends StatefulWidget {
   const SebhaScreen({super.key});
 

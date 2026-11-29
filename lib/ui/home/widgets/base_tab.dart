@@ -26,7 +26,7 @@ class BaseTab extends StatelessWidget {
           ),
           Expanded(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: size.height * .03),
+              padding: EdgeInsets.symmetric(horizontal: size.height * .02),
               child: child,
             ),
           ),

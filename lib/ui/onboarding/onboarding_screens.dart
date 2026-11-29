@@ -19,7 +19,7 @@ class _OnboardingScreensState extends State<OnboardingScreens> {
       backgroundColor: AppColors.black,
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: size.height * .02),
+          padding: EdgeInsets.only(bottom: size.height * .02),
           child: Column(
             children: [
               Image.asset(

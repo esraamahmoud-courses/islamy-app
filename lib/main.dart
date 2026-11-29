@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:islamy_app/core/routes/app_routes.dart';
+import 'package:islamy_app/models/sura.dart';
 import 'package:islamy_app/ui/home/home_screen.dart';
 import 'package:islamy_app/ui/onboarding/onboarding_screens.dart';
 import 'package:islamy_app/ui/splash/splash_screen.dart';
+import 'package:islamy_app/ui/sura_details/sura_details_screen.dart';
 
 void main() {
   runApp(MyApp());
@@ -19,6 +21,10 @@ class MyApp extends StatelessWidget {
         AppRoutes.splash: (_) => SplashScreen(),
         AppRoutes.home: (_) => HomeScreen(),
         AppRoutes.intro: (_) => OnboardingScreens(),
+        AppRoutes.suraDetails: (context) {
+          Sura sure = ModalRoute.of(context)?.settings.arguments as Sura;
+          return SuraDetailsScreen(sura: sure);
+        },
       },
       initialRoute: AppRoutes.splash,
     );
