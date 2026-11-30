@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:islamy_app/core/strings/app_strings.dart';
 
 class BaseTab extends StatelessWidget {
   final String image;
@@ -14,23 +15,18 @@ class BaseTab extends StatelessWidget {
       decoration: BoxDecoration(
         image: DecorationImage(image: AssetImage(image), fit: BoxFit.cover),
       ),
-      child: Column(
-        children: [
-          SafeArea(
-            top: true,
-            bottom: false,
-            child: Image.asset(
-              "assets/images/title_logo.png",
-              width: size.width * .7,
+      child: SafeArea(
+        child: Column(
+          children: [
+            Image.asset(AppStrings.imgTitleLogo, width: size.width * .7),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: size.height * .02),
+                child: child,
+              ),
             ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: size.height * .02),
-              child: child,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

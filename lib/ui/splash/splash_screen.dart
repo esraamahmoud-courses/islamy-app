@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:islamy_app/core/routes/app_routes.dart';
+import 'package:islamy_app/core/strings/app_strings.dart';
 import 'package:islamy_app/core/theme/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -26,12 +27,12 @@ class _SplashScreenState extends State<SplashScreen> {
       backgroundColor: AppColors.black,
       body: Stack(
         children: [
-          Image.asset("assets/images/splash_bg.png", fit: BoxFit.cover),
+          Image.asset(AppStrings.imgSplashBg, fit: BoxFit.cover),
           Center(
             child: ZoomIn(
               duration: Duration(milliseconds: 500),
               child: Image.asset(
-                "assets/images/islami_logo.png",
+                AppStrings.imgIslamiLogo,
                 width: size.width * .4,
               ),
             ),
@@ -46,7 +47,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 SlideInUp(
                   duration: Duration(milliseconds: 500),
                   child: Image.asset(
-                    "assets/images/img_branding.png",
+                    AppStrings.imgBranding,
                     width: size.width * .6,
                   ),
                 ),
@@ -58,7 +59,7 @@ class _SplashScreenState extends State<SplashScreen> {
             top: size.height * .23,
             child: SlideInLeft(
               duration: Duration(seconds: 2),
-              child: Image.asset("assets/images/Shape_left.png"),
+              child: Image.asset(AppStrings.imgSplashShapeLeft),
             ),
           ),
           Positioned(
@@ -68,7 +69,7 @@ class _SplashScreenState extends State<SplashScreen> {
               flipX: true,
               child: SlideInLeft(
                 duration: Duration(seconds: 2),
-                child: Image.asset("assets/images/Shape_left.png"),
+                child: Image.asset(AppStrings.imgSplashShapeLeft),
               ),
             ),
           ),
@@ -78,7 +79,7 @@ class _SplashScreenState extends State<SplashScreen> {
             top: size.height * .04,
             child: ZoomIn(
               duration: Duration(seconds: 2),
-              child: Image.asset("assets/images/Mosque.png"),
+              child: Image.asset(AppStrings.imgMosque),
             ),
           ),
           Positioned(
@@ -86,10 +87,7 @@ class _SplashScreenState extends State<SplashScreen> {
             right: .12,
             child: SlideInDown(
               duration: Duration(seconds: 2),
-              child: Image.asset(
-                "assets/images/Glow.png",
-                width: size.width * .25,
-              ),
+              child: Image.asset(AppStrings.imgGlow, width: size.width * .25),
             ),
           ),
         ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:islamy_app/core/strings/app_strings.dart';
 import 'package:islamy_app/ui/home/tabs/quran_tab.dart';
 import 'package:islamy_app/ui/home/widgets/base_tab.dart';
 
@@ -15,11 +16,11 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int index = 0;
   List<Widget> taps = [
-    BaseTab(image: "assets/images/quran_bg.png", child: QuranTab()),
-    BaseTab(image: "assets/images/hadeth_bg.png", child: Placeholder()),
-    BaseTab(image: "assets/images/ssebha_bg.png", child: SebhaScreen()),
-    BaseTab(image: "assets/images/radio_bg.png", child: Placeholder()),
-    BaseTab(image: "assets/images/time_bg.png", child: Placeholder()),
+    BaseTab(image: AppStrings.imgQuranBg, child: QuranTab()),
+    BaseTab(image: AppStrings.imgHadethBg, child: Placeholder()),
+    BaseTab(image: AppStrings.imgSebhaBg, child: SebhaScreen()),
+    BaseTab(image: AppStrings.imgRadioBg, child: Placeholder()),
+    BaseTab(image: AppStrings.imgTimeBg, child: Placeholder()),
   ];
 
   @override
@@ -43,39 +44,27 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         items: [
           BottomNavigationBarItem(
-            icon: _bottomNavigationBarWidget(
-              "assets/images/ic_quran.png",
-              index == 0,
-            ),
-            label: "Quran",
+            icon: _bottomNavigationBarWidget(AppStrings.icQuranTab, index == 0),
+            label: AppStrings.labelQuran,
           ),
           BottomNavigationBarItem(
             icon: _bottomNavigationBarWidget(
-              "assets/images/ic_hadith.png",
+              AppStrings.icHadethTab,
               index == 1,
             ),
-            label: "Hadith",
+            label: AppStrings.labelHadeth,
           ),
           BottomNavigationBarItem(
-            icon: _bottomNavigationBarWidget(
-              "assets/images/ic_sebha.png",
-              index == 2,
-            ),
-            label: "Sebha",
+            icon: _bottomNavigationBarWidget(AppStrings.icSebhaTab, index == 2),
+            label: AppStrings.labelSebha,
           ),
           BottomNavigationBarItem(
-            icon: _bottomNavigationBarWidget(
-              "assets/images/ic_radio.png",
-              index == 3,
-            ),
-            label: "Radio",
+            icon: _bottomNavigationBarWidget(AppStrings.icRadioTab, index == 3),
+            label: AppStrings.labelRadio,
           ),
           BottomNavigationBarItem(
-            icon: _bottomNavigationBarWidget(
-              "assets/images/ic_time.png",
-              index == 4,
-            ),
-            label: "Time",
+            icon: _bottomNavigationBarWidget(AppStrings.icTimeTab, index == 4),
+            label: AppStrings.labelTime,
           ),
         ],
       ),

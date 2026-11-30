@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:islamy_app/core/routes/app_routes.dart';
+import 'package:islamy_app/core/strings/app_strings.dart';
 import 'package:islamy_app/core/theme/app_colors.dart';
 import 'package:islamy_app/models/sura.dart';
 
@@ -10,38 +11,42 @@ class QuranTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      slivers: [
-        SliverToBoxAdapter(
-          child: TextField(
-            style: labelMedium(color: AppColors.white, weight: .bold),
-            decoration: InputDecoration(
-              hintText: "Sura Name",
-              hintStyle: labelMedium(color: AppColors.white, weight: .bold),
+    return Column(
+      spacing: 16,
+      children: [
+        TextField(
+          style: labelMedium(color: AppColors.white, weight: .bold),
+          decoration: InputDecoration(
+            hintText: AppStrings.hintTextSearchQuranTab,
+            hintStyle: labelMedium(color: AppColors.white, weight: .bold),
 
-              filled: true,
-              fillColor: AppColors.black.withAlpha(70),
-              prefixIcon: ImageIcon(
-                AssetImage("assets/images/ic_quran.png"),
-                color: AppColors.gold,
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide(color: AppColors.gold),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide(color: AppColors.gold),
-              ),
+            filled: true,
+            fillColor: AppColors.black.withAlpha(70),
+            prefixIcon: ImageIcon(
+              AssetImage(AppStrings.icQuranTab),
+              color: AppColors.gold,
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide(color: AppColors.gold),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+              borderSide: BorderSide(color: AppColors.gold),
             ),
           ),
         ),
-        SliverToBoxAdapter(child: SizedBox(height: 16)),
-        SliverList.separated(
-          itemBuilder: (_, index) => _suraCard(surasList[index], context),
-          separatorBuilder: (_, _) =>
-              Divider(color: AppColors.white, indent: 40, endIndent: 40),
-          itemCount: surasList.length,
+        Expanded(
+          child: CustomScrollView(
+            slivers: [
+              SliverList.separated(
+                itemBuilder: (_, index) => _suraCard(surasList[index], context),
+                separatorBuilder: (_, _) =>
+                    Divider(color: AppColors.white, indent: 40, endIndent: 40),
+                itemCount: surasList.length,
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -61,7 +66,7 @@ class QuranTab extends StatelessWidget {
               alignment: .center,
               children: [
                 ImageIcon(
-                  AssetImage("assets/images/img_sura_number.png"),
+                  AssetImage(AppStrings.imgSuraNumber),
                   color: AppColors.white,
                   size: 64,
                 ),

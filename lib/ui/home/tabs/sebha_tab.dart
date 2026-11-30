@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:islamy_app/core/strings/app_strings.dart';
 import 'package:islamy_app/core/theme/app_fonts.dart';
 
 class SebhaScreen extends StatefulWidget {
@@ -20,13 +21,13 @@ class _SebhaScreenState extends State<SebhaScreen>
       children: [
         SizedBox(height: size.height * .03),
 
-        Text("سَبِّحِ اسْمَ رَبِّكَ الأعلى", style: titleLarge(size: 36)),
+        Text(AppStrings.titleSebhaTab, style: titleLarge(size: 36)),
         SizedBox(height: size.height * .03),
 
         Stack(
           alignment: Alignment.center,
           children: [
-            Image.asset("assets/images/sebha_img.png"),
+            Image.asset(AppStrings.imgSebha),
             InkWell(
               onTap: () {
                 setState(() {
@@ -36,7 +37,10 @@ class _SebhaScreenState extends State<SebhaScreen>
               child: Column(
                 children: [
                   SizedBox(height: size.height * .1),
-                  Text("سبحان الله", style: titleLarge(size: 36)),
+                  Text(
+                    AppStrings.subTitleSebhaTab,
+                    style: titleLarge(size: 36),
+                  ),
                   SizedBox(height: size.height * .02),
                   Text(counter.toString(), style: titleLarge(size: 36)),
                 ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:islamy_app/core/strings/app_strings.dart';
 import 'package:islamy_app/core/theme/app_colors.dart';
 import 'package:islamy_app/core/theme/app_fonts.dart';
 import 'package:islamy_app/models/sura.dart';
@@ -34,46 +35,74 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
         surfaceTintColor: Colors.transparent,
         title: Text(widget.sura.nameEn),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 9.0, horizontal: 18),
-        child: Column(
-          spacing: 16,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Image.asset("assets/images/img_left_corner.png"),
-                Text(
-                  widget.sura.nameAr,
-                  style: titleMedium(color: AppColors.gold),
+                Image.asset(
+                  AppStrings.imgBottomDecoration,
+                  width: double.infinity,
                 ),
-                Image.asset("assets/images/img_right_corner.png"),
               ],
             ),
-            Expanded(
-              child: content == null
-                  ? Center(
-                      child: CircularProgressIndicator(color: AppColors.gold),
-                    )
-                  : Directionality(
-                      textDirection: TextDirection.rtl,
-                      child: SingleChildScrollView(
-                        child: Column(
-                          spacing: 16,
-                          children: [
-                            Text(
-                              content!,
-                              style: titleSmall(color: AppColors.gold)
-                                  .copyWith(height: 2.5),
-                              textAlign: .center,
-                            ),
-                          ],
-                        ),
-                      ),
+          ),
+          Column(
+            spacing: 16,
+
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 9.0,
+                  horizontal: 18,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Image.asset(AppStrings.imgSuraLeftCorner),
+                    Text(
+                      widget.sura.nameAr,
+                      style: titleMedium(color: AppColors.gold),
                     ),
-            ),
-          ],
-        ),
+                    Image.asset(AppStrings.imgSuraRightCorner),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 9.0,
+                    horizontal: 18,
+                  ),
+
+                  child: content == null
+                      ? Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.gold,
+                          ),
+                        )
+                      : Directionality(
+                          textDirection: TextDirection.rtl,
+                          child: SingleChildScrollView(
+                            child: Column(
+                              spacing: 16,
+                              children: [
+                                Text(
+                                  content!,
+                                  style: titleSmall(color: AppColors.gold)
+                                      .copyWith(height: 2.5),
+                                  textAlign: .center,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -85,7 +114,7 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
     List<String> verses = data.trim().split("\n");
     String content = "";
     for (int i = 0; i < verses.length; i++) {
-      content += "${verses[i]} [${i + 1}] ";
+      content += "${verses[i]}[${i + 1}] ";
     }
     this.content = content;
 

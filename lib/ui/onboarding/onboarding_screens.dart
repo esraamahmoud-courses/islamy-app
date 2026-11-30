@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:islamy_app/core/strings/app_strings.dart';
 import 'package:islamy_app/core/theme/app_colors.dart';
 
 import 'onboarding_page_view.dart';
@@ -22,10 +23,7 @@ class _OnboardingScreensState extends State<OnboardingScreens> {
           padding: EdgeInsets.only(bottom: size.height * .02),
           child: Column(
             children: [
-              Image.asset(
-                "assets/images/title_logo.png",
-                width: size.width * .7,
-              ),
+              Image.asset(AppStrings.imgTitleLogo, width: size.width * .7),
               SizedBox(height: size.height * .03),
               Expanded(
                 child: Padding(

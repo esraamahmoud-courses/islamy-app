@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:islamy_app/core/strings/app_strings.dart';
 
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
@@ -17,27 +18,27 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
 
   final List<Map<String, String>> _items = [
     {
-      "image": "assets/images/intro1.png",
+      "image": AppStrings.imgIntro1,
       "title": "Welcome To Islami App",
       "description": "",
     },
     {
-      "image": "assets/images/kabba.png",
+      "image": AppStrings.imgKabba,
       "title": "Welcome To Islami",
       "description": "We Are Very Excited To Have You In Our Community",
     },
     {
-      "image": "assets/images/welcome.png",
+      "image": AppStrings.imgWelcome,
       "title": "Reading the Quran",
       "description": "Read, and your Lord is the Most Generous",
     },
     {
-      "image": "assets/images/bearish.png",
+      "image": AppStrings.imgBearish,
       "title": "Bearish",
       "description": "Praise the name of your Lord, the Most High",
     },
     {
-      "image": "assets/images/radio.png",
+      "image": AppStrings.imgRadio,
       "title": "Holy Quran Radio",
       "description": "You can listen to the Holy Quran Radio through the application for free and easily",
     },
@@ -119,7 +120,7 @@ class _OnboardingPageViewState extends State<OnboardingPageView> {
                       style: labelMedium(weight: .bold, color: AppColors.gold),
                     ),
                   )
-                : TextButton(onPressed: () {}, child: Text("")),
+                : SizedBox(width: size.width * .15),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(
