@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:islamy_app/core/strings/app_strings.dart';
+import 'package:islamy_app/ui/home/tabs/hadeth_tab.dart';
 import 'package:islamy_app/ui/home/tabs/quran_tab.dart';
 import 'package:islamy_app/ui/home/widgets/base_tab.dart';
 
@@ -17,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int index = 0;
   List<Widget> taps = [
     BaseTab(image: AppStrings.imgQuranBg, child: QuranTab()),
-    BaseTab(image: AppStrings.imgHadethBg, child: Placeholder()),
+    BaseTab(image: AppStrings.imgHadethBg, child: HadethTab()),
     BaseTab(image: AppStrings.imgSebhaBg, child: SebhaScreen()),
     BaseTab(image: AppStrings.imgRadioBg, child: Placeholder()),
     BaseTab(image: AppStrings.imgTimeBg, child: Placeholder()),

@@ -50,7 +50,6 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
           ),
           Column(
             spacing: 16,
-
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(

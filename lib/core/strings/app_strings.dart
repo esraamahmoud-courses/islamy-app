@@ -50,4 +50,10 @@ abstract class AppStrings {
   static const String imgSuraRightCorner = "$imgPath/img_right_corner.png";
   static const String imgBottomDecoration =
       "$imgPath/img_bottom_decoration.png";
+
+  // Hadeth Tab Screen
+  static const String hadithCardBackGround =
+      "$imgPath/HadithCardBackGround 1.png";
+  static const String imgBottomDecorationDark =
+      "$imgPath/img_bottom_decoration_dark.png";
 }
