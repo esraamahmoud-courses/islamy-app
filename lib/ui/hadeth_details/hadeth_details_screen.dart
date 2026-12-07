@@ -16,7 +16,6 @@ class _HadethDetailsScreenState extends State<HadethDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     Hadeth hadeth = ModalRoute.of(context)?.settings.arguments as Hadeth;
-    int index = 1;
     return Scaffold(
       backgroundColor: AppColors.black,
 
@@ -25,7 +24,7 @@ class _HadethDetailsScreenState extends State<HadethDetailsScreen> {
         foregroundColor: AppColors.gold,
         centerTitle: true,
         surfaceTintColor: Colors.transparent,
-        title: Text("Hadith ${index++}"),
+        title: Text("Hadeth"),
       ),
       body: Stack(
         children: [

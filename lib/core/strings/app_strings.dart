@@ -39,6 +39,10 @@ abstract class AppStrings {
   // Quran Tab
   static const String imgSuraNumber = "$imgPath/img_sura_number.png";
   static const String hintTextSearchQuranTab = "Sura Name";
+  static const String titleSuraList = "Suras List";
+  static const String emptySearchList = "No Results Found";
+  static const String titleMostRecent = "Most Recently";
+  static const String imgMostRecent = "$imgPath/img_most_recent.png";
 
   // Sebha Tab
   static const String imgSebha = "$imgPath/sebha_img.png";
